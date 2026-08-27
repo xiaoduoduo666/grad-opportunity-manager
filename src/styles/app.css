@@ -1,0 +1,216 @@
+:root {
+  --bg: #f5f7fb;
+  --panel: #fff;
+  --text: #1f1f1f;
+  --muted: #8c8c8c;
+  --line: #f0f0f0;
+  --danger: #cf1322;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-sider {
+  border-right: 1px solid var(--line);
+}
+
+.app-brand {
+  padding: 20px 16px 12px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 0 20px;
+  height: 56px;
+  line-height: 56px;
+}
+
+.app-menu-btn {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.app-header-title {
+  max-width: 60vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-content {
+  padding: 20px 24px 32px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.app-content.has-bottom-nav {
+  padding-bottom: 88px;
+}
+
+.page-header {
+  margin-bottom: 16px;
+}
+
+.page-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-alert {
+  margin-bottom: 12px;
+}
+
+.stat-row,
+.filter-card,
+.agenda-card,
+.settings-card {
+  margin-bottom: 12px;
+}
+
+.agenda-card.is-overdue {
+  border-left: 3px solid var(--danger);
+}
+
+.section-hint,
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.agenda-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.agenda-row:last-child {
+  border-bottom: 0;
+}
+
+.agenda-opp {
+  font-weight: 600;
+}
+
+.agenda-title {
+  margin: 4px 0;
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  display: flex;
+  z-index: 20;
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #595959;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.bottom-nav-item.active {
+  color: #1677ff;
+}
+
+.opp-card {
+  margin-bottom: 12px;
+}
+
+.panel-toolbar {
+  margin-bottom: 12px;
+}
+
+.detail-meta {
+  margin-bottom: 8px;
+}
+
+.detail-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 16px;
+  margin: 8px 0;
+}
+
+.detail-label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cal-cell.is-today {
+  background: #e6f4ff;
+}
+
+.cal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-height: 54px;
+  overflow: hidden;
+}
+
+.cal-mobile-list,
+.cal-day-title {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.empty-title {
+  display: block;
+  font-weight: 600;
+  color: var(--text-strong, rgba(0, 0, 0, 0.85));
+}
+
+.empty-desc {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+@media (max-width: 767px) {
+  .app-content {
+    padding: 12px 12px 88px;
+  }
+
+  .app-header-title {
+    font-size: 14px;
+  }
+}
