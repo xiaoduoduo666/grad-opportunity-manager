@@ -20,6 +20,24 @@ npm run lint     # oxlint 静态检查
 
 生产构建是纯静态文件，把 `dist/` 用任意静态服务器托管即可（也可以直接 `npm run preview` 长期本地使用）。
 
+## 线上地址与部署
+
+已部署在 GitHub Pages：<https://xiaoduoduo666.github.io/grad-opportunity-manager/>
+
+更新线上版本（构建 + 推送 `gh-pages` 分支）：
+
+```bash
+npm run deploy
+```
+
+几点须知：
+
+- **数据按「域名 + 浏览器」隔离**。IndexedDB 是按来源存储的，所以本地 `localhost` 里录的数据不会出现在线上，换浏览器或换设备也不会同步。要迁移就在旧的地方「设置 → 导出 JSON」，在新的地方「设置 → 导入」。
+- 线上是公开地址，但**没有任何数据上传**：任何人打开看到的都是自己浏览器里的空数据，不存在互相看到内容的问题。也正因如此，清除浏览器数据等于清空记录，请定期导出备份。
+- 部署走 `gh-pages` 分支（`scripts/publish-gh-pages.mjs`），构建时用 `DEPLOY_BASE` 注入子路径 base，路由用 `import.meta.env.BASE_URL` 作 `basename`。
+- GitHub Pages 没有 SPA 回退，构建时把 `index.html` 复制成 `404.html` 承接深链接。副作用：直接访问 `/opportunities` 这类地址页面能正常打开，但 HTTP 状态码是 404（应用内跳转不受影响）。
+- 若想改成 push 后自动部署，把 [docs/deploy-github-actions.yml](docs/deploy-github-actions.yml) 放到 `.github/workflows/` 即可；前提是先执行 `gh auth refresh -s workflow` 给本地 token 补上 workflow 权限。
+
 ## 核心概念
 
 | 概念 | 说明 |
